@@ -126,8 +126,22 @@
     <div id="onboarding" class="modal open" role="dialog" aria-modal="true" aria-labelledby="startTitle">
       <div class="modal-card">
         <div class="modal-badge">TRAINING SCENARIO</div>
+        <div class="storyboard" aria-label="Two-panel scenario introduction">
+          <div class="story-panel story-panel--first">
+            <div class="story-art story-art--walking" aria-hidden="true">
+              <span class="comic-sun"></span><span class="comic-person"></span>
+            </div>
+            <p><strong>One moment...</strong><span>An adult is going about their day.</span></p>
+          </div>
+          <div class="story-panel story-panel--second">
+            <div class="story-art story-art--collapse" aria-hidden="true">
+              <span class="comic-burst">!</span><span class="comic-person"></span>
+            </div>
+            <p><strong>Then, suddenly</strong><span>A cardiac arrest causes them to collapse.</span></p>
+          </div>
+        </div>
         <h2 id="startTitle">Someone has collapsed</h2>
-        <p>You arrive at the scene. The casualty is on a firm, flat surface and is unresponsive.</p>
+        <p>You arrive to find them unresponsive and not breathing normally. There is no visible injury.</p>
         <div class="key-hint"><kbd>SPACE</kbd><span>Use the chest to give compressions</span></div>
         <button id="startButton" class="start-button" type="button">Begin scenario</button>
       </div>
@@ -136,12 +150,27 @@
     <div id="completion" class="modal" role="dialog" aria-modal="true" aria-labelledby="completeTitle">
       <div class="modal-card completion-card">
         <div class="modal-badge">SCENARIO COMPLETE</div>
-        <h2 id="completeTitle">You maintained CPR until help arrived</h2>
+        <div id="outcomeVisual" class="outcome-visual" data-outcome="recovery">
+          <div id="recoveryScene" class="outcome-scene recovery-scene" role="img" aria-label="The patient recovering in hospital">
+            <span class="hospital-window"></span>
+            <span class="hospital-bed"></span>
+            <span class="hospital-patient"></span>
+            <span class="hospital-heart">♥</span>
+          </div>
+          <div id="lossScene" class="outcome-scene loss-scene" role="img" aria-label="A peaceful, non-graphic scene with a covered form and a symbolic spirit rising toward light" hidden>
+            <span class="dusk-light"></span>
+            <span class="covered-form"></span>
+            <span class="spirit-glow"></span>
+            <span class="spirit-wing"></span>
+          </div>
+        </div>
+        <h2 id="completeTitle">They’re recovering in hospital</h2>
         <div class="result-score">
           <strong id="finalScore">0%</strong>
           <span>response score</span>
         </div>
         <p id="completeSummary"></p>
+        <p class="outcome-note">This is a fictional training outcome. CPR quality cannot predict or guarantee a real person’s survival.</p>
         <button id="againButton" class="start-button" type="button">Run scenario again</button>
       </div>
     </div>

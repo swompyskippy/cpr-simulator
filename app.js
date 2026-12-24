@@ -99,7 +99,7 @@ function calculateRate() {
 }
 
 function addCompression() {
-  if (!state.started) return;
+  if (!state.started || $("#completion").classList.contains("open")) return;
   if (!state.completed.has("call")) {
     $("#promptText").textContent = "Call emergency services before starting compressions";
     return;
@@ -147,9 +147,17 @@ function completeScenario() {
   if ($("#completion").classList.contains("open")) return;
   clearInterval(state.timerId);
   const score = calculateQuality();
+  const recovered = score >= 90;
+  $("#outcomeVisual").dataset.outcome = recovered ? "recovery" : "loss";
+  $("#recoveryScene").hidden = !recovered;
+  $("#lossScene").hidden = recovered;
+  $("#completeTitle").textContent = recovered
+    ? "They’re recovering in hospital"
+    : "Despite your efforts, they could not be revived";
   $("#finalScore").textContent = `${score}%`;
-  $("#completeSummary").textContent =
-    `You delivered ${state.compressions} compressions and maintained a response score of ${score}%. In a real emergency, keep going until help takes over or the casualty shows signs of life.`;
+  $("#completeSummary").textContent = recovered
+    ? `In this simulation, your response score of ${score}% met the scenario’s recovery threshold. The patient has regained signs of life and is recovering in hospital.`
+    : `In this simulation, your response score was ${score}%. The emergency team was unable to revive the patient. Keep learning: real outcomes depend on many factors, and CPR is always worth attempting.`;
   $("#completion").classList.add("open");
 }
 
