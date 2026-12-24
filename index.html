@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07111f" />
+    <title>CPR Response Simulator</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2307111f%22/><path d=%22M32 10v44M10 32h44%22 stroke=%22%2366d5e8%22 stroke-width=%228%22/></svg>" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">LIFESAVING TRAINING</p>
+          <h1>CPR Response Simulator</h1>
+        </div>
+        <button id="soundToggle" class="icon-button" type="button" aria-label="Toggle sound">
+          <span id="soundIcon">♪</span>
+        </button>
+      </header>
+
+      <section class="game-grid">
+        <div class="scene-column">
+          <div class="status-strip">
+            <div>
+              <span class="label">SCENARIO</span>
+              <strong id="scenarioName">Unresponsive adult</strong>
+            </div>
+            <div class="timer">
+              <span class="label">TIME</span>
+              <strong id="elapsedTime">00:00</strong>
+            </div>
+          </div>
+
+          <div class="scene" id="scene">
+            <div class="ambient ambient-one"></div>
+            <div class="ambient ambient-two"></div>
+            <div class="patient-shadow"></div>
+            <div class="patient">
+              <div class="head">
+                <div class="ear"></div>
+                <div class="nose"></div>
+              </div>
+              <div class="torso">
+                <div class="shirt-mark"></div>
+              </div>
+              <div class="arm arm-left"></div>
+              <div class="arm arm-right"></div>
+              <button id="chestButton" class="chest" type="button" aria-label="Perform chest compression">
+                <span class="chest-ring"></span>
+                <span class="hand hand-left"></span>
+                <span class="hand hand-right"></span>
+                <span class="compression-dot"></span>
+              </button>
+            </div>
+
+            <div id="scenePrompt" class="scene-prompt">
+              <span class="pulse-dot"></span>
+              <span id="promptText">Check the scene and the casualty</span>
+            </div>
+          </div>
+
+          <div class="metronome" aria-label="Compression rhythm">
+            <span class="label">COMPRESSION RHYTHM</span>
+            <div class="rhythm-track">
+              <div id="rhythmBar" class="rhythm-bar"></div>
+            </div>
+            <strong id="rateDisplay">-- bpm</strong>
+          </div>
+        </div>
+
+        <aside class="control-panel">
+          <div class="phase-card">
+            <span class="label">CURRENT PHASE</span>
+            <h2 id="phaseTitle">Assess</h2>
+            <p id="phaseInstruction">Make sure the area is safe, then check for responsiveness.</p>
+          </div>
+
+          <div class="actions" id="actions">
+            <button class="action primary" data-action="safe" type="button">
+              <span class="action-icon">✓</span>
+              <span><strong>Scene is safe</strong><small>Proceed to the casualty</small></span>
+            </button>
+            <button class="action" data-action="responsive" type="button">
+              <span class="action-icon">!</span>
+              <span><strong>Check response</strong><small>Tap shoulders and speak</small></span>
+            </button>
+            <button class="action" data-action="breathing" type="button">
+              <span class="action-icon">◉</span>
+              <span><strong>Check breathing</strong><small>Look and listen for 10 seconds</small></span>
+            </button>
+            <button class="action" data-action="call" type="button">
+              <span class="action-icon">☎</span>
+              <span><strong>Call emergency services</strong><small>Use speakerphone and follow instructions</small></span>
+            </button>
+            <button class="action" data-action="aed" type="button">
+              <span class="action-icon">⚡</span>
+              <span><strong>Fetch an AED</strong><small>Keep CPR going until it arrives</small></span>
+            </button>
+          </div>
+
+          <div class="metrics">
+            <div class="metric">
+              <span>Compressions</span>
+              <strong id="compressionCount">0</strong>
+            </div>
+            <div class="metric">
+              <span>Cycle quality</span>
+              <strong id="qualityScore">--</strong>
+            </div>
+            <div class="metric">
+              <span>Depth estimate</span>
+              <strong id="depthDisplay">--</strong>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="footer">
+        <span>Training simulation only</span>
+        <button id="resetButton" type="button">Restart scenario</button>
+      </footer>
+    </main>
+
+    <div id="onboarding" class="modal open" role="dialog" aria-modal="true" aria-labelledby="startTitle">
+      <div class="modal-card">
+        <div class="modal-badge">TRAINING SCENARIO</div>
+        <h2 id="startTitle">Someone has collapsed</h2>
+        <p>You arrive at the scene. The casualty is on a firm, flat surface and is unresponsive.</p>
+        <div class="key-hint"><kbd>SPACE</kbd><span>Use the chest to give compressions</span></div>
+        <button id="startButton" class="start-button" type="button">Begin scenario</button>
+      </div>
+    </div>
+
+    <div id="completion" class="modal" role="dialog" aria-modal="true" aria-labelledby="completeTitle">
+      <div class="modal-card completion-card">
+        <div class="modal-badge">SCENARIO COMPLETE</div>
+        <h2 id="completeTitle">You maintained CPR until help arrived</h2>
+        <div class="result-score">
+          <strong id="finalScore">0%</strong>
+          <span>response score</span>
+        </div>
+        <p id="completeSummary"></p>
+        <button id="againButton" class="start-button" type="button">Run scenario again</button>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
