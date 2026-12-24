@@ -18,6 +18,8 @@ Assess the scene, check responsiveness and breathing, call emergency services, b
 
 The target rhythm is **100–120 compressions per minute**. Reaching 240 compressions completes the scenario.
 
+The introduction uses a short comic-style sequence to set up a sudden cardiac arrest. At the end, a simulated recovery or unsuccessful-response scene is selected from the response score; it is a teaching narrative, not a prediction of real-world survival.
+
 ## Safety
 
 This project is a training aid, not a medical certification or substitute for accredited first-aid instruction. Follow current local emergency guidance and never practice forceful compressions on a real person.
