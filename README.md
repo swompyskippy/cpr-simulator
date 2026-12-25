@@ -2,6 +2,8 @@
 
 A realistic, browser-playable CPR training scenario built with plain HTML, CSS, and JavaScript.
 
+**Play online:** https://swompyskippy.github.io/cpr-simulator/
+
 ## Play locally
 
 Open `index.html` directly in a browser, or serve the directory:
